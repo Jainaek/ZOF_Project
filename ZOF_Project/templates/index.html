@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZOF Solver</title>
+</head>
+<body>
+<h1>Zero of Functions (ZOF) Solver</h1>
+<form method="post">
+    <label>Select Method:</label>
+    <select name="method" id="method" onchange="showFixedPoint()">
+        <option value="bisection">Bisection</option>
+        <option value="regula_falsi">Regula Falsi</option>
+        <option value="secant">Secant</option>
+        <option value="newton">Newton-Raphson</option>
+        <option value="fixed_point">Fixed Point</option>
+        <option value="modified_secant">Modified Secant</option>
+    </select>
+    <br><br>
+
+    <label>Enter Coefficients (comma separated, e.g., 1,-3,2):</label>
+    <input type="text" name="coeffs">
+    <br><br>
+
+    <label>Initial Guess(es) (comma separated):</label>
+    <input type="text" name="guess">
+    <br><br>
+
+    <label>Delta (for Modified Secant):</label>
+    <input type="text" name="delta" value="0.01">
+    <br><br>
+
+    <label>Tolerance:</label>
+    <input type="text" name="tol" value="0.0001">
+    <br><br>
+
+    <label>Max Iterations:</label>
+    <input type="text" name="max_iter" value="50">
+    <br><br>
+
+    <!-- Fixed Point Function Selection -->
+    <div id="fixedPointDiv" style="display:none;">
+        <label>Select Fixed Point Function:</label>
+        <select name="fixed_func">
+            <option value="x^2 - 3">x = sqrt(3 + x^2)</option>
+        </select>
+    </div>
+    <br>
+
+    <input type="submit" value="Compute">
+</form>
+
+{% if result %}
+<h2>Result: {{ result }}</h2>
+{% endif %}
+
+<script>
+function showFixedPoint() {
+    var method = document.getElementById("method").value;
+    var div = document.getElementById("fixedPointDiv");
+    if(method === "fixed_point") {
+        div.style.display = "block";
+    } else {
+        div.style.display = "none";
+    }
+}
+</script>
+</body>
+</html>
